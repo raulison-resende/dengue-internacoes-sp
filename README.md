@@ -12,6 +12,7 @@ Código e tabelas agregadas do artigo sobre a concentração espacial das intern
 | `03_cep_distrito.py` | Tabela CEP → distrito pelo CNEFE | IBGE + passo 02 |
 | `04_analise_espacial.py` | Taxas, I de Moran, LISA, K-means e tabela por CRS e ano | passos 01 a 03 |
 | `05_numeros_tcc.py` | Números usados no texto (totais, inconsistências, tabelas) | passos 01 a 04 |
+| `06_figuras_revista.py` | Mapas (taxa suavizada, LISA e perfis, com escala, norte e SIRGAS 2000 / UTM 23S) e série do Moran | passos 04 e 05 |
 
 A pasta `resultados/` traz só tabelas agregadas por distrito, CRS e ano, além das figuras.
 
@@ -33,6 +34,7 @@ python 02_preparar_distritos.py
 python 03_cep_distrito.py
 python 04_analise_espacial.py
 python 05_numeros_tcc.py
+python 06_figuras_revista.py
 ```
 
 Testado com Python 3.12.
