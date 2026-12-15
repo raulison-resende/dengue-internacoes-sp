@@ -36,8 +36,12 @@ def base(ax):
         ax.annotate(nome.title(), (pt.x, pt.y), ha='center', fontsize=8, fontweight='bold',
                     bbox=dict(boxstyle='round,pad=0.15', fc='white', ec='none', alpha=0.7))
     escala_norte(ax)
+DPI = 600  # resolução de impressão: JPEG para o texto, TIFF sem perda para envio à revista
 def salva(fig, nome):
-    fig.savefig(OUT + nome, dpi=300, bbox_inches='tight', pil_kwargs={'quality': 92}); plt.close(fig)
+    fig.savefig(OUT + nome, dpi=DPI, bbox_inches='tight', pil_kwargs={'quality': 95})
+    fig.savefig(OUT + nome.rsplit('.', 1)[0] + '.tif', dpi=DPI, bbox_inches='tight',
+                pil_kwargs={'compression': 'tiff_lzw'})
+    plt.close(fig)
 
 # Figura 1: série anual e Moran por ano
 num = json.load(open(B + 'resultados/numeros_tcc.json', encoding='utf-8'))

@@ -6,3 +6,5 @@ resultados/internacoes_dengue_com_distrito.csv
 LEIA-ME.md
 __pycache__/
 *.pyc
+# TIFF gerados pelo 06 (cópias sem perda para a revista)
+*.tif
