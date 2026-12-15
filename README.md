@@ -14,6 +14,8 @@ Código e tabelas agregadas do artigo sobre a concentração espacial das intern
 | `05_numeros_tcc.py` | Números usados no texto (totais, inconsistências, tabelas) | passos 01 a 04 |
 | `06_figuras_revista.py` | Mapas (taxa suavizada, LISA e perfis, com escala, norte e SIRGAS 2000 / UTM 23S) e série do Moran | passos 04 e 05 |
 
+A pasta `painel_powerbi/` traz as fórmulas DAX e as consultas do Power Query do painel em Power BI (as faixas de CEP que definem as cinco macrorregiões), sem nenhum dado.
+
 A pasta `resultados/` traz só tabelas agregadas por distrito, CRS e ano, além das figuras.
 
 ## Desenho

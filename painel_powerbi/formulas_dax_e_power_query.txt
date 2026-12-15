@@ -1,0 +1,266 @@
+Painel em Power BI: fórmulas DAX e consultas do Power Query
+Arquivo de origem: Projeto Raulisson Cidade de São Paulo.pbix (Power BI Desktop 2.143.578.0)
+Extraído com pbixray. Contém só fórmulas e consultas, sem nenhum dado.
+O caminho local da pasta de dados foi trocado por <PASTA_DOS_CSV_DO_SIH>.
+
+Observações sobre a coluna Regiao_Localização:
+- As faixas são testadas em ordem e vale a primeira que bate.
+- A faixa 01500000-01599999 de "Ipiranga (Vila Monumento) / Vila Mariana (Jardim da Glória)" nunca é usada,
+  porque Liberdade e Cambuci vêm antes; o mesmo ocorre com "Jaguara" (05100000-05199999), coberta por
+  "Pirituba / São Domingos".
+- O rótulo "Mooca (Belém / Brás / Pari) - São Paulo" (03000000-03000999) aparece em MacroRegiao sem o sufixo
+  " - São Paulo" e por isso cai em "Fora de SP".
+- Aplicadas às 10.206 internações por dengue do estudo, nenhuma cai em "Fora de SP": Leste 3.596,
+  Norte 2.876, Sul 2.832, Oeste 511, Centro 391.
+- A consulta Dados não exclui as AIH de continuação (IDENT = 5); por isso as contagens do painel podem
+  ser maiores que as do texto, que usam só AIH do tipo 1.
+
+=== Coluna calculada Dados[Regiao_Localização]
+IF(Dados[CEP] >= 1000000 && Dados[CEP] <= 1099999, "Sé - São Paulo/ República - São Paulo",
+IF(Dados[CEP] >= 1100000 && Dados[CEP] <= 1199999, "Bom Retiro - São Paulo/ Barra Funda - São Paulo",
+IF(Dados[CEP] >= 1200000 && Dados[CEP] <= 1299999, "Santa Cecília - São Paulo / Consolação - São Paulo",
+IF(Dados[CEP] >= 1300000 && Dados[CEP] <= 1399999, "Consolação - São Paulo / Bela Vista - São Paulo",
+IF(Dados[CEP] >= 1500000 && Dados[CEP] <= 1527080, "Liberdade",
+IF(Dados[CEP] >= 1527081 && Dados[CEP] <= 1599999, "Cambuci - São Paulo",
+IF(Dados[CEP] >= 2000000 && Dados[CEP] <= 2099999, "Santana - Tucuruvi (Santana)",
+IF(Dados[CEP] >= 2100000 && Dados[CEP] <= 2199999, "Vila Maria - Vila Guilherme (Vila Maria)",
+IF(Dados[CEP] >= 2200000 && Dados[CEP] <= 2299999, "Santana - Tucuruvi / Jaçanã - Tremembé (Tucuruvi / Jaçanã)",
+IF(Dados[CEP] >= 2300000 && Dados[CEP] <= 2399999, "Santana (Mandaqui)",
+IF(Dados[CEP] >= 2400000 && Dados[CEP] <= 2499999, "Santana (Mandaqui)",
+IF(Dados[CEP] >= 2500000 && Dados[CEP] <= 2599999, "Casa Verde",
+IF(Dados[CEP] >= 2600000 && Dados[CEP] <= 2699999, "Itabira Pedra Branca, São Paulo",
+IF(Dados[CEP] >= 2700000 && Dados[CEP] <= 2799999, "Limão",
+IF(Dados[CEP] >= 2800000 && Dados[CEP] <= 2899999, "Brasilândia - São Paulo",
+IF(Dados[CEP] >= 2900000 && Dados[CEP] <= 2999999, "Freguesia do Ó / Pirituba",
+IF(Dados[CEP] >= 3900000 && Dados[CEP] <= 3999999, "Aricanduva - São Paulo",
+IF(Dados[CEP] >= 5100000 && Dados[CEP] <= 5199999, "Pirituba / São Domingos - São Paulo",
+IF(Dados[CEP] >= 5200000 && Dados[CEP] <= 5299999, "Pirituba / Perus (Jaraguá / Perus)",
+IF(Dados[CEP] >= 3000000 && Dados[CEP] <= 3000999, "Mooca (Belém / Brás / Pari) - São Paulo",
+IF(Dados[CEP] >= 3001000 && Dados[CEP] <= 3099999, "Brás - São Paulo",
+IF(Dados[CEP] >= 3100000 && Dados[CEP] <= 3199999, "Mooca / Vila Prudente / Água Rasa",
+IF(Dados[CEP] >= 3200000 && Dados[CEP] <= 3299999, "Vila Prudente / Sapopemba (São Lucas / Sapopemba)",
+IF(Dados[CEP] >= 3300000 && Dados[CEP] <= 3399999, "Tatuapé / Aricanduva - Vila Formosa (Tatuapé / Vila Formosa)",
+IF(Dados[CEP] >= 3400000 && Dados[CEP] <= 3499999, "Aricanduva - São Paulo",
+IF(Dados[CEP] >= 3500000 && Dados[CEP] <= 3599999, "Vila Matilde / Artur Alvim",
+IF(Dados[CEP] >= 3600000 && Dados[CEP] <= 3699999, "Penha - São Paulo",
+IF(Dados[CEP] >= 3700000 && Dados[CEP] <= 3799999, "Cangaíba / Ponte Rasa",
+IF(Dados[CEP] >= 3800000 && Dados[CEP] <= 3899999, "Ermelino Matarazzo",
+IF(Dados[CEP] >= 8000000 && Dados[CEP] <= 8099999, "São Miguel Paulista",
+IF(Dados[CEP] >= 8100000 && Dados[CEP] <= 8199999, "Itaim Paulista",
+IF(Dados[CEP] >= 8200000 && Dados[CEP] <= 8299999, "Itaquera",
+IF(Dados[CEP] >= 8310000 && Dados[CEP] <= 8399999, "Jardim Adutora e Região",
+IF(Dados[CEP] >= 8400000 && Dados[CEP] <= 8499999, "Guaianazes",
+IF(Dados[CEP] >= 4000000 && Dados[CEP] <= 4099999, "Vila Mariana / Moema - São Paulo",
+IF(Dados[CEP] >= 4100000 && Dados[CEP] <= 4199999, "Saúde - São Paulo",
+IF(Dados[CEP] >= 1500000 && Dados[CEP] <= 1599999, "Ipiranga (Vila Monumento) / Vila Mariana (Jardim da Glória) - São Paulo",
+IF(Dados[CEP] >= 4200000 && Dados[CEP] <= 4299999, "Ipiranga / Sacomã",
+IF(Dados[CEP] >= 4300000 && Dados[CEP] <= 4399999, "Jabaquara",
+IF(Dados[CEP] >= 4400000 && Dados[CEP] <= 4499999, "Cidade Ademar / Pedreira",
+IF(Dados[CEP] >= 4500000 && Dados[CEP] <= 4599999, "Pinheiros (Itaim Bibi) - São Paulo",
+IF(Dados[CEP] >= 4600000 && Dados[CEP] <= 4699999, "Campo Belo - São Paulo",
+IF(Dados[CEP] >= 4700000 && Dados[CEP] <= 4799999, "Santo Amaro - São Paulo",
+IF(Dados[CEP] >= 4800000 && Dados[CEP] <= 4899999, "Capela do Socorro / Parelheiros (Cidade Dutra / Grajaú / Parelheiros)",
+IF(Dados[CEP] >= 4900000 && Dados[CEP] <= 4999999, "Jardim Souza - São Paulo e Região",
+IF(Dados[CEP] >= 5700000 && Dados[CEP] <= 5799999, "Campo Limpo",
+IF(Dados[CEP] >= 5800000 && Dados[CEP] <= 5899999, "Capão Redondo",
+IF(Dados[CEP] >= 1400000 && Dados[CEP] <= 1499999, "Pinheiros (Jardim Paulista)",
+IF(Dados[CEP] >= 5000000 && Dados[CEP] <= 5099999, "Lapa / Perdizes - São Paulo",
+IF(Dados[CEP] >= 5100000 && Dados[CEP] <= 5199999, "Jaguara",
+IF(Dados[CEP] >= 5300000 && Dados[CEP] <= 5399999, "Lapa / Butantã (Vila Leopoldina / Jaguaré / Rio Pequeno) - São Paulo",
+IF(Dados[CEP] >= 5400000 && Dados[CEP] <= 5499999, "Pinheiros (Pinheiros / Alto de Pinheiros)",
+IF(Dados[CEP] >= 5500000 && Dados[CEP] <= 5599999, "Butantã",
+IF(Dados[CEP] >= 5600000 && Dados[CEP] <= 5699999, "Morumbi / Vila Sônia",
+IF(Dados[CEP] >= 6000000 && Dados[CEP] <= 6299999, "Osasco - São Paulo", 
+IF(Dados[CEP] >= 6300000 && Dados[CEP] <= 6599999, "Carapicuíba / Itapevi / Jandira / Barueri / Santana de Parnaíba", 
+IF(Dados[CEP] >= 6600000 && Dados[CEP] <= 6999999, "Taboão da Serra / Embu / Itapecerica da Serra / Cotia", 
+IF(Dados[CEP] >= 7000000 && Dados[CEP] <= 7999999, "Guarulhos / Mairiporã / Franco da Rocha / Francisco Morato", 
+IF(Dados[CEP] >= 8000000 && Dados[CEP] <= 8499999, "Zona Leste - São Paulo", 
+IF(Dados[CEP] >= 8500000 && Dados[CEP] <= 8699999, "Itaquaquecetuba / Poá / Ferraz de Vasconcelos", 
+IF(Dados[CEP] >= 8700000 && Dados[CEP] <= 8999999, "Mogi das Cruzes / Suzano", 
+IF(Dados[CEP] >= 9000000 && Dados[CEP] <= 9999999, "Santo André / São Bernardo / São Caetano / Diadema - São Paulo", 
+IF(Dados[CEP] >= 11000000 && Dados[CEP] <= 11999999, "Baixada Santista / Litoral Sul - São Paulo", 
+IF(Dados[CEP] >= 12000000 && Dados[CEP] <= 12999999, "Vale do Paraíba / Litoral Norte", 
+IF(Dados[CEP] >= 13000000 && Dados[CEP] <= 13999999, "Campinas e Região - São Paulo", 
+IF(Dados[CEP] >= 14000000 && Dados[CEP] <= 14999999, "Ribeirão Preto e Região", 
+IF(Dados[CEP] >= 15000000 && Dados[CEP] <= 15999999, "São José do Rio Preto e Região", 
+IF(Dados[CEP] >= 16000000 && Dados[CEP] <= 16999999, "Araçatuba e Região", 
+IF(Dados[CEP] >= 17000000 && Dados[CEP] <= 17999999, "Bauru e Região",  
+IF(Dados[CEP] >= 18000000 && Dados[CEP] <= 18999999, "Sorocaba e Região", 
+IF(Dados[CEP] >= 19000000 && Dados[CEP] <= 19999999, "Presidente Prudente / Marília e Região",
+"Fora de SP")))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+=== Coluna calculada Dados[MacroRegiao]
+SWITCH(
+    TRUE(),
+    Dados[Regiao_Localização] IN {"Sé - São Paulo/ República - São Paulo", "Bom Retiro - São Paulo/ Barra Funda - São Paulo", "Santa Cecília - São Paulo / Consolação - São Paulo", "Consolação - São Paulo / Bela Vista - São Paulo", "Liberdade","Cambuci - São Paulo","Brás - São Paulo"}, "Centro",
+    Dados[Regiao_Localização] IN {"Santana - Tucuruvi (Santana)", "Vila Maria - Vila Guilherme (Vila Maria)", "Santana - Tucuruvi / Jaçanã - Tremembé (Tucuruvi / Jaçanã)", "Santana (Mandaqui)", "Casa Verde", "Itabira Pedra Branca, São Paulo", "Limão", "Brasilândia - São Paulo", "Freguesia do Ó / Pirituba", "Pirituba / São Domingos - São Paulo", "Pirituba / Perus (Jaraguá / Perus)"}, "Zona Norte",
+    Dados[Regiao_Localização] IN {"Mooca (Belém / Brás / Pari)", "Mooca / Vila Prudente / Água Rasa", "Vila Prudente / Sapopemba (São Lucas / Sapopemba)", "Tatuapé / Aricanduva - Vila Formosa (Tatuapé / Vila Formosa)", "Aricanduva - São Paulo", "Vila Matilde / Artur Alvim", "Penha - São Paulo", "Cangaíba / Ponte Rasa", "Ermelino Matarazzo", "São Miguel Paulista", "Itaim Paulista", "Itaquera", "Guaianazes"}, "Zona Leste",
+    Dados[Regiao_Localização] IN {"Vila Mariana / Moema - São Paulo", "Saúde - São Paulo", "Ipiranga (Vila Monumento) / Vila Mariana (Jardim da Glória) - São Paulo", "Ipiranga / Sacomã", "Jabaquara", "Cidade Ademar / Pedreira", "Campo Belo - São Paulo", "Santo Amaro - São Paulo", "Capela do Socorro / Parelheiros (Cidade Dutra / Grajaú / Parelheiros)", "Jardim Souza - São Paulo e Região", "Campo Limpo", "Capão Redondo","Pinheiros (Itaim Bibi) - São Paulo","Jardim Adutora e Região"}, "Zona Sul",
+    Dados[Regiao_Localização] IN {"Pinheiros (Jardim Paulista)", "Lapa / Perdizes - São Paulo", "Jaguara", "Lapa / Butantã (Vila Leopoldina / Jaguaré / Rio Pequeno) - São Paulo", "Pinheiros (Pinheiros / Alto de Pinheiros)", "Butantã", "Morumbi / Vila Sônia"}, "Zona Oeste",
+    "Fora de SP"
+)
+
+=== Coluna calculada Dados[Dias_Internacao]
+DATEDIFF('Dados'[DAT_INTER], 'Dados'[DAT_SAIDA], DAY)
+
+=== Coluna calculada Dados[Faixa Etaria]
+SWITCH(
+    TRUE(),
+    'Dados'[IDADE] <= 17, "17 ou menos",
+    'Dados'[IDADE] <= 24, "18-24",
+    'Dados'[IDADE] <= 34, "25-34",
+    'Dados'[IDADE] <= 44, "35-44",
+    'Dados'[IDADE] <= 54, "45-54",
+    'Dados'[IDADE] <= 64, "55-64",
+    "65 ou mais"
+)
+
+=== Coluna calculada Dados[Nacionalidade]
+IF(
+    'Dados'[NACIONAL] = "10",
+    "10",
+    "20"
+)
+
+=== Coluna calculada Resumo_CID[Diagnostico]
+LOOKUPVALUE(
+    'CID-10-SUBCATEGORIAS'[DESCRICAO],   // Coluna que você quer trazer
+    'CID-10-SUBCATEGORIAS'[CID_Codigo],                   // Coluna de chave na outra tabela
+    'Resumo_CID'[DIAG_PRINC]                     // Coluna de chave na tabela atual
+)
+
+=== Coluna calculada Dados[DataMesAno]
+DATE('Dados'[ANO_CMPT].[Ano], 'Dados'[MES_CMPT], 1)
+
+=== Tabela calculada Resumo_CID
+SUMMARIZE(
+    Dados, 
+    Dados[DIAG_PRINC], 
+    "Qtd", COUNTROWS(Dados)
+)
+
+=== Tabela calculada CID_Notif
+SUMMARIZE(
+    Dados, 
+    Dados[DIAG_PRINC], 
+    "Qtd", COUNTROWS(Dados)
+)
+
+=== Medida Dados[Media_Idade]
+AVERAGE(Dados[IDADE])
+
+=== Medida Dados[Total_Registros]
+COUNTROWS(Dados)
+
+=== Medida Dados[PercentualGenero]
+DIVIDE(
+    COUNTROWS('Dados'),
+    CALCULATE(COUNTROWS('Dados'), ALL('Dados'[SEXO]))
+)
+
+=== Medida Dados[PercentualRacaCor]
+DIVIDE(
+    COUNTROWS('Dados'),
+    CALCULATE(COUNTROWS('Dados'), ALL('Dados'[RACA_COR]))
+)
+
+=== Medida Dados[MediaDiasPermanencia]
+AVERAGE('Dados'[DIAS_PERM])
+
+=== Medida Dados[MediaTempoUTI]
+AVERAGE('Dados'[UTI_MES_TO])
+
+=== Medida Dados[MediaTempoUCI]
+AVERAGE('Dados'[UTI_INT_TO])
+
+=== Medida Dados[TotalObitos]
+CALCULATE(
+    COUNTROWS('Dados'),
+    'Dados'[MORTE] = true
+)
+
+=== Medida Dados[TaxaObito]
+DIVIDE(
+    [TotalObitos],
+    COUNTROWS('Dados')
+)
+
+=== Medida Dados[InternacoesComAcompanhante]
+CALCULATE(
+    COUNTROWS('Dados'),
+    'Dados'[DIAR_ACOM] > 0
+)
+
+=== Medida Dados[PercentualComAcompanhante]
+DIVIDE(
+    [InternacoesComAcompanhante],
+    COUNTROWS('Dados')
+)
+
+=== Medida Dados[Total_Registros_SP]
+COUNTROWS(Dados)
+
+=== Medida Dados[TotalObitos_noblank]
+IF(ISBLANK([TotalObitos]), 0, [TotalObitos])
+
+=== Medida Dados[TaxadeObito_Noblank]
+IF(ISBLANK([TaxaObito]), 0, [TaxaObito])
+
+=== Power Query Dados
+let
+    Fonte = Folder.Files("<PASTA_DOS_CSV_DO_SIH>"),
+    #"Arquivos Ocultos Filtrados1" = Table.SelectRows(Fonte, each [Attributes]?[Hidden]? <> true),
+    #"Invocar Função Personalizada1" = Table.AddColumn(#"Arquivos Ocultos Filtrados1", "Transformar Arquivo", each #"Transformar Arquivo"([Content])),
+    #"Colunas Renomeadas1" = Table.RenameColumns(#"Invocar Função Personalizada1", {"Name", "Nome da Origem"}),
+    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas1", {"Nome da Origem", "Transformar Arquivo"}),
+    #"Coluna de Tabela Expandida1" = Table.ExpandTableColumn(#"Outras Colunas Removidas1", "Transformar Arquivo", Table.ColumnNames(#"Transformar Arquivo"(#"Arquivo de Amostra"))),
+    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna de Tabela Expandida1",{{"Nome da Origem", type text}, {"UF_ZI", Int64.Type}, {"ANO_CMPT", Int64.Type}, {"MES_CMPT", Int64.Type}, {"ESPEC", Int64.Type}, {"CGC_HOSP", Int64.Type}, {"N_AIH", Int64.Type}, {"IDENT", Int64.Type}, {"CEP", Int64.Type}, {"MUNIC_RES", Int64.Type}, {"NASC", Int64.Type}, {"SEXO", Int64.Type}, {"UTI_MES_IN", Int64.Type}, {"UTI_MES_AN", Int64.Type}, {"UTI_MES_AL", Int64.Type}, {"UTI_MES_TO", Int64.Type}, {"MARCA_UTI", Int64.Type}, {"UTI_INT_IN", Int64.Type}, {"UTI_INT_AN", Int64.Type}, {"UTI_INT_AL", Int64.Type}, {"UTI_INT_TO", Int64.Type}, {"DIAR_ACOM", Int64.Type}, {"QT_DIARIAS", Int64.Type}, {"PROC_SOLIC", Int64.Type}, {"PROC_REA", Int64.Type}, {"VAL_SH", type number}, {"VAL_SP", type number}, {"VAL_SADT", Int64.Type}, {"VAL_RN", Int64.Type}, {"VAL_ACOMP", Int64.Type}, {"VAL_ORTP", Int64.Type}, {"VAL_SANGUE", Int64.Type}, {"VAL_SADTSR", Int64.Type}, {"VAL_TRANSP", Int64.Type}, {"VAL_OBSANG", Int64.Type}, {"VAL_PED1AC", Int64.Type}, {"VAL_TOT", type number}, {"VAL_UTI", Int64.Type}, {"US_TOT", type number}, {"DT_INTER", Int64.Type}, {"DT_SAIDA", Int64.Type}, {"DIAG_PRINC", type text}, {"DIAG_SECUN", Int64.Type}, {"COBRANCA", Int64.Type}, {"NATUREZA", Int64.Type}, {"NAT_JUR", Int64.Type}, {"GESTAO", Int64.Type}, {"RUBRICA", Int64.Type}, {"IND_VDRL", Int64.Type}, {"MUNIC_MOV", Int64.Type}, {"COD_IDADE", Int64.Type}, {"IDADE", Int64.Type}, {"DIAS_PERM", Int64.Type}, {"MORTE", Int64.Type}, {"NACIONAL", Int64.Type}, {"NUM_PROC", type any}, {"CAR_INT", Int64.Type}, {"TOT_PT_SP", Int64.Type}, {"CPF_AUT", type any}, {"HOMONIMO", Int64.Type}, {"NUM_FILHOS", Int64.Type}, {"INSTRU", Int64.Type}, {"CID_NOTIF", type any}, {"CONTRACEP1", Int64.Type}, {"CONTRACEP2", Int64.Type}, {"GESTRISCO", Int64.Type}, {"INSC_PN", Int64.Type}, {"SEQ_AIH5", Int64.Type}, {"CBOR", Int64.Type}, {"CNAER", Int64.Type}, {"VINCPREV", Int64.Type}, {"GESTOR_COD", Int64.Type}, {"GESTOR_TP", Int64.Type}, {"GESTOR_CPF", Int64.Type}, {"GESTOR_DT", type any}, {"CNES", Int64.Type}, {"CNPJ_MANT", Int64.Type}, {"INFEHOSP", type any}, {"CID_ASSO", Int64.Type}, {"CID_MORTE", Int64.Type}, {"COMPLEX", Int64.Type}, {"FINANC", Int64.Type}, {"FAEC_TP", Int64.Type}, {"REGCT", Int64.Type}, {"RACA_COR", Int64.Type}, {"ETNIA", Int64.Type}, {"SEQUENCIA", Int64.Type}, {"REMESSA", type text}, {"AUD_JUST", type any}, {"SIS_JUST", type any}, {"VAL_SH_FED", Int64.Type}, {"VAL_SP_FED", Int64.Type}, {"VAL_SH_GES", Int64.Type}, {"VAL_SP_GES", Int64.Type}, {"VAL_UCI", Int64.Type}, {"MARCA_UCI", Int64.Type}, {"DIAGSEC1", type text}, {"DIAGSEC2", type text}, {"DIAGSEC3", type text}, {"DIAGSEC4", type text}, {"DIAGSEC5", type text}, {"DIAGSEC6", type any}, {"DIAGSEC7", type any}, {"DIAGSEC8", type any}, {"DIAGSEC9", type any}, {"TPDISEC1", Int64.Type}, {"TPDISEC2", Int64.Type}, {"TPDISEC3", Int64.Type}, {"TPDISEC4", Int64.Type}, {"TPDISEC5", Int64.Type}, {"TPDISEC6", Int64.Type}, {"TPDISEC7", Int64.Type}, {"TPDISEC8", Int64.Type}, {"TPDISEC9", Int64.Type}}),
+    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Nome da Origem", "UF_ZI", "ESPEC", "CGC_HOSP", "N_AIH", "IDENT"}),
+    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Removidas",{{"NASC", type text}}),
+    #"Personalização Adicionada" = Table.AddColumn(#"Tipo Alterado1", "DT_NASC", each #date(
+    Number.FromText(Text.Start([NASC], 4)), 
+    Number.FromText(Text.Middle([NASC], 4, 2)), 
+    Number.FromText(Text.End([NASC], 2))
+)),
+    #"Colunas Reordenadas" = Table.ReorderColumns(#"Personalização Adicionada",{"ANO_CMPT", "MES_CMPT", "CEP", "MUNIC_RES", "DT_NASC", "NASC", "SEXO", "UTI_MES_IN", "UTI_MES_AN", "UTI_MES_AL", "UTI_MES_TO", "MARCA_UTI", "UTI_INT_IN", "UTI_INT_AN", "UTI_INT_AL", "UTI_INT_TO", "DIAR_ACOM", "QT_DIARIAS", "PROC_SOLIC", "PROC_REA", "VAL_SH", "VAL_SP", "VAL_SADT", "VAL_RN", "VAL_ACOMP", "VAL_ORTP", "VAL_SANGUE", "VAL_SADTSR", "VAL_TRANSP", "VAL_OBSANG", "VAL_PED1AC", "VAL_TOT", "VAL_UTI", "US_TOT", "DT_INTER", "DT_SAIDA", "DIAG_PRINC", "DIAG_SECUN", "COBRANCA", "NATUREZA", "NAT_JUR", "GESTAO", "RUBRICA", "IND_VDRL", "MUNIC_MOV", "COD_IDADE", "IDADE", "DIAS_PERM", "MORTE", "NACIONAL", "NUM_PROC", "CAR_INT", "TOT_PT_SP", "CPF_AUT", "HOMONIMO", "NUM_FILHOS", "INSTRU", "CID_NOTIF", "CONTRACEP1", "CONTRACEP2", "GESTRISCO", "INSC_PN", "SEQ_AIH5", "CBOR", "CNAER", "VINCPREV", "GESTOR_COD", "GESTOR_TP", "GESTOR_CPF", "GESTOR_DT", "CNES", "CNPJ_MANT", "INFEHOSP", "CID_ASSO", "CID_MORTE", "COMPLEX", "FINANC", "FAEC_TP", "REGCT", "RACA_COR", "ETNIA", "SEQUENCIA", "REMESSA", "AUD_JUST", "SIS_JUST", "VAL_SH_FED", "VAL_SP_FED", "VAL_SH_GES", "VAL_SP_GES", "VAL_UCI", "MARCA_UCI", "DIAGSEC1", "DIAGSEC2", "DIAGSEC3", "DIAGSEC4", "DIAGSEC5", "DIAGSEC6", "DIAGSEC7", "DIAGSEC8", "DIAGSEC9", "TPDISEC1", "TPDISEC2", "TPDISEC3", "TPDISEC4", "TPDISEC5", "TPDISEC6", "TPDISEC7", "TPDISEC8", "TPDISEC9"}),
+    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas",{"NASC"}),
+    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Removidas1",{{"SEXO", type text}}),
+    #"Colunas Removidas2" = Table.RemoveColumns(#"Tipo Alterado2",{"UTI_MES_IN", "UTI_MES_AN", "UTI_MES_AL", "UTI_INT_IN", "UTI_INT_AN", "UTI_INT_AL", "PROC_SOLIC", "PROC_REA", "VAL_SH", "VAL_SP", "VAL_SADT", "VAL_RN", "VAL_ACOMP", "VAL_ORTP", "VAL_SANGUE", "VAL_SADTSR", "VAL_TRANSP", "VAL_OBSANG", "VAL_PED1AC", "VAL_TOT", "VAL_UTI", "US_TOT", "NATUREZA", "NAT_JUR", "GESTAO", "RUBRICA", "IND_VDRL", "MUNIC_MOV", "NUM_PROC", "TOT_PT_SP", "CPF_AUT", "HOMONIMO", "NUM_FILHOS", "CONTRACEP1", "CONTRACEP2", "GESTRISCO", "INSC_PN", "SEQ_AIH5", "CBOR", "CNAER", "VINCPREV", "GESTOR_COD", "GESTOR_TP", "GESTOR_CPF", "GESTOR_DT", "CNES", "CNPJ_MANT", "INFEHOSP", "COMPLEX", "FINANC", "FAEC_TP", "REGCT", "SEQUENCIA", "REMESSA", "AUD_JUST", "SIS_JUST", "VAL_SH_FED", "VAL_SP_FED", "VAL_SH_GES", "VAL_SP_GES", "VAL_UCI", "DIAGSEC1", "DIAGSEC2", "DIAGSEC3", "DIAGSEC4", "DIAGSEC5", "DIAGSEC6", "DIAGSEC7", "DIAGSEC8", "DIAGSEC9", "TPDISEC1", "TPDISEC2", "TPDISEC3", "TPDISEC4", "TPDISEC5", "TPDISEC6", "TPDISEC7", "TPDISEC8", "TPDISEC9"}),
+    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Removidas2",{{"ANO_CMPT", type text}, {"MES_CMPT", type text}, {"CEP", type text}, {"MUNIC_RES", type text}, {"DT_NASC", type date}, {"MARCA_UTI", type text}, {"DT_INTER", type text}}),
+    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado3", "DAT_INTER", each #date(
+    Number.FromText(Text.Start([DT_INTER], 4)), 
+    Number.FromText(Text.Middle([DT_INTER], 4, 2)), 
+    Number.FromText(Text.End([DT_INTER], 2))
+)),
+    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Personalização Adicionada1",{{"DAT_INTER", type date}}),
+    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Tipo Alterado4",{"ANO_CMPT", "MES_CMPT", "CEP", "MUNIC_RES", "DT_NASC", "SEXO", "UTI_MES_TO", "MARCA_UTI", "UTI_INT_TO", "DIAR_ACOM", "QT_DIARIAS", "DAT_INTER", "DT_INTER", "DT_SAIDA", "DIAG_PRINC", "DIAG_SECUN", "COBRANCA", "COD_IDADE", "IDADE", "DIAS_PERM", "MORTE", "NACIONAL", "CAR_INT", "INSTRU", "CID_NOTIF", "CID_ASSO", "CID_MORTE", "RACA_COR", "ETNIA", "MARCA_UCI"}),
+    #"Colunas Removidas3" = Table.RemoveColumns(#"Colunas Reordenadas1",{"DT_INTER"}),
+    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Colunas Removidas3",{{"DT_SAIDA", type text}}),
+    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado5", "DAT_SAIDA", each #date(
+    Number.FromText(Text.Start([DT_SAIDA], 4)), 
+    Number.FromText(Text.Middle([DT_SAIDA], 4, 2)), 
+    Number.FromText(Text.End([DT_SAIDA], 2))
+)),
+    #"Tipo Alterado6" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"DAT_SAIDA", type date}}),
+    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Tipo Alterado6",{"ANO_CMPT", "MES_CMPT", "CEP", "MUNIC_RES", "DT_NASC", "SEXO", "UTI_MES_TO", "MARCA_UTI", "UTI_INT_TO", "DIAR_ACOM", "QT_DIARIAS", "DAT_INTER", "DAT_SAIDA", "DT_SAIDA", "DIAG_PRINC", "DIAG_SECUN", "COBRANCA", "COD_IDADE", "IDADE", "DIAS_PERM", "MORTE", "NACIONAL", "CAR_INT", "INSTRU", "CID_NOTIF", "CID_ASSO", "CID_MORTE", "RACA_COR", "ETNIA", "MARCA_UCI"}),
+    #"Colunas Removidas4" = Table.RemoveColumns(#"Colunas Reordenadas2",{"DT_SAIDA"}),
+    #"Tipo Alterado7" = Table.TransformColumnTypes(#"Colunas Removidas4",{{"DIAG_SECUN", type text}, {"COBRANCA", type text}, {"COD_IDADE", type text}, {"MORTE", type logical}, {"NACIONAL", type text}, {"CAR_INT", type text}, {"INSTRU", Int64.Type}, {"CID_ASSO", type text}, {"CID_MORTE", type text}, {"RACA_COR", Int64.Type}, {"ETNIA", type text}, {"MARCA_UCI", type text}, {"ANO_CMPT", type date}, {"MES_CMPT", type text}, {"SEXO", Int64.Type}, {"CEP", Int64.Type}}),
+    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado7","X290","0",Replacer.ReplaceText,{"ETNIA"}),
+    #"Tipo Alterado8" = Table.TransformColumnTypes(#"Valor Substituído",{{"ETNIA", Int64.Type}}),
+    #"Erros Removidos" = Table.RemoveRowsWithErrors(#"Tipo Alterado8", {"ETNIA"}),
+    #"Erros Removidos1" = Table.RemoveRowsWithErrors(#"Erros Removidos", {"SEXO"}),
+    #"Erros Removidos2" = Table.RemoveRowsWithErrors(#"Erros Removidos1", {"CEP"}),
+    #"Linhas Filtradas" = Table.SelectRows(#"Erros Removidos2", each ([MUNIC_RES] = "355030"))
+in
+    #"Linhas Filtradas"
+
+=== Power Query CID-10-SUBCATEGORIAS
+let
+    Fonte = Csv.Document(File.Contents("<PASTA_DE_APOIO>\CID-10-SUBCATEGORIAS.CSV"),[Delimiter=";", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}}),
+    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Tipo Alterado", [PromoteAllScalars=true]),
+    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"SUBCAT", type text}, {"CLASSIF", type text}, {"RESTRSEXO", type text}, {"CAUSAOBITO", type text}, {"DESCRICAO", type text}, {"DESCRABREV", type text}, {"REFER", type text}, {"EXCLUIDOS", type text}, {"", type text}}),
+    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"SUBCAT", "CID_Codigo"}})
+in
+    #"Colunas Renomeadas"
+
