@@ -69,4 +69,4 @@ Total    1953   559    94    75   350    58   106   112   175  6549  10031      
 Sem distrito pelo CEP (não entram na tabela): 175
 Óbitos hospitalares (localizados): 168 | letalidade hospitalar: 1.67%
 
-Arquivos em G:\Meu Drive\Projetos Claude\TCC - MBA - Artigo Final\Agrupamento Python (revista)\resultados
+Arquivos em resultados/
