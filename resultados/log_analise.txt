@@ -1,0 +1,72 @@
+Registros no arquivo filtrado (arboviroses e leptospirose, competências 2015-2025): 12887
+Dengue, todas as AIH: 11645
+Dengue, só AIH tipo 1: 11645
+Dengue, sem N_AIH repetido: 11645
+Dengue, internação entre 2015 e 2024: 10206
+Sem distrito pelo CEP: 175 (1.7%)
+Com distrito, CEP com menos de 90% dos domicílios no distrito atribuído: 721
+Vizinhança (contiguidade, tolerância 20 m): ilhas [] | média de vizinhos 5.08
+
+I de Moran global (taxa EB):
+  periodo       I    E[I]   z_sim  p_sim  internacoes
+2015-2024  0.4633 -0.0105  7.0564  0.001          NaN
+     2015  0.3139 -0.0105  4.8268  0.001       1953.0
+     2016  0.4246 -0.0105  6.6345  0.001        559.0
+     2017  0.0182 -0.0105  0.4336  0.316         94.0
+     2018 -0.0188 -0.0105 -0.1335  0.453         75.0
+     2019  0.1467 -0.0105  2.4591  0.011        350.0
+     2020  0.0394 -0.0105  0.7120  0.217         58.0
+     2021  0.1593 -0.0105  2.5305  0.015        106.0
+     2022  0.0961 -0.0105  1.7901  0.052        112.0
+     2023  0.1711 -0.0105  2.6424  0.009        175.0
+     2024  0.4657 -0.0105  7.2144  0.001       6549.0
+
+LISA (p < 0,05):
+lisa_classe
+Não significativo    68
+Baixo-Baixo          20
+Alto-Alto             7
+Baixo-Alto            1
+Distritos Alto-Alto: BRASILANDIA, GUAIANASES, JACANA, JOSE BONIFACIO, VILA GUILHERME, VILA MARIA, VILA MEDEIROS
+
+K-means: distritos sem alguma variável (ficam fora): 0
+
+K-means, k contra silhueta:
+ k  silhueta  calinski_harabasz  davies_bouldin  inercia  menor_grupo
+ 2     0.209             29.004           1.635  366.819           38
+ 3     0.237             28.324           1.439  298.300           23
+ 4     0.198             25.243           1.435  263.283           17
+ 5     0.216             24.754           1.306  229.876           12
+ 6     0.194             23.230           1.185  209.558            1
+ 7     0.204             22.687           1.187  189.762            1
+ 8     0.198             21.370           1.214  177.788            3
+k escolhido (maior silhueta): 3
+
+Perfis (médias por grupo):
+        distritos  internacoes  pop_2022  taxa_eb_100mil_ano  prop_2024  prop_menor_15  prop_60_mais  prop_pop_ivs_5_6
+perfil                                                                                                                
+1              23         1730   1979278               7.959      0.741          0.155         0.329             0.062
+2              46         7164   7211153              10.433      0.670          0.284         0.203             0.322
+3              27         1137   2260311               5.263      0.549          0.303         0.218             0.039
+
+Cruzamento perfil x LISA:
+lisa_classe  Alto-Alto  Baixo-Alto  Baixo-Baixo  Não significativo
+perfil                                                            
+1                    1           0            8                 14
+2                    5           0            2                 39
+3                    1           1           10                 15
+
+Internações por dengue por CRS e ano (para a Tabela 3):
+ano      2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  Total  taxa_100mil_ano
+crs_6                                                                                      
+CENTRO     33    12     1     1    10     1     8     1     6   133    206              4.9
+LESTE     475   176    25    14    82    17    26    28    41  1733   2617             11.1
+NORTE     558    84    24    20   110    13    37    27    53  1866   2792             12.6
+OESTE      90    17     4     4    16     3     4    12    14   377    541              5.0
+SUDESTE   393   141    23    19    62     9    13    17    29  1150   1856              7.0
+SUL       404   129    17    17    70    15    18    27    32  1290   2019              7.5
+Total    1953   559    94    75   350    58   106   112   175  6549  10031              8.8
+Sem distrito pelo CEP (não entram na tabela): 175
+Óbitos hospitalares (localizados): 168 | letalidade hospitalar: 1.67%
+
+Arquivos em G:\Meu Drive\Projetos Claude\TCC - MBA - Artigo Final\Agrupamento Python (revista)\resultados

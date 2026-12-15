@@ -1,0 +1,581 @@
+{
+ "inconsistencias_todas_as_doencas": {
+  "registros_filtrados_2015_2025": 12887,
+  "aih_nao_tipo1": 0,
+  "n_aih_duplicado": 0,
+  "data_internacao_fora_2015_2024": 1511,
+  "data_invalida": 0,
+  "saida_antes_da_internacao": 0,
+  "sexo_ignorado": 0,
+  "idade_ausente": 0
+ },
+ "aih_sp_competencias_2015_2025": 28284615,
+ "arquivos_rd": 132,
+ "tabela2": {
+  "Dengue": {
+   "internacoes": 10206,
+   "obitos": 173
+  },
+  "Chikungunya e Zika": {
+   "internacoes": 24,
+   "obitos": 0
+  },
+  "Leptospirose": {
+   "internacoes": 1146,
+   "obitos": 100
+  },
+  "so_chikungunya": {
+   "internacoes": 18,
+   "obitos": 0
+  },
+  "so_zika": {
+   "internacoes": 6,
+   "obitos": 0
+  }
+ },
+ "dengue_internacoes": 10206,
+ "dengue_obitos": 173,
+ "dengue_letalidade_pct": 1.7,
+ "dengue_por_ano": {
+  "2015": 1984,
+  "2016": 571,
+  "2017": 96,
+  "2018": 78,
+  "2019": 354,
+  "2020": 61,
+  "2021": 107,
+  "2022": 116,
+  "2023": 175,
+  "2024": 6664
+ },
+ "dengue_obitos_por_ano": {
+  "2015": 16,
+  "2016": 14,
+  "2017": 4,
+  "2018": 1,
+  "2019": 3,
+  "2020": 1,
+  "2021": 0,
+  "2022": 1,
+  "2023": 2,
+  "2024": 131
+ },
+ "dengue_variacao_anual_pct": {
+  "2016": -71.2,
+  "2017": -83.2,
+  "2018": -18.8,
+  "2019": 353.8,
+  "2020": -82.8,
+  "2021": 75.4,
+  "2022": 8.4,
+  "2023": 50.9,
+  "2024": 3708.0
+ },
+ "dengue_letalidade_por_ano_pct": {
+  "2015": 0.81,
+  "2016": 2.45,
+  "2017": 4.17,
+  "2018": 1.28,
+  "2019": 0.85,
+  "2020": 1.64,
+  "2021": 0.0,
+  "2022": 0.86,
+  "2023": 1.14,
+  "2024": 1.97
+ },
+ "dengue_letalidade_outros_anos_pct": 1.67,
+ "dengue_por_mes": {
+  "1": 263,
+  "2": 767,
+  "3": 2383,
+  "4": 2951,
+  "5": 2696,
+  "6": 635,
+  "7": 156,
+  "8": 65,
+  "9": 62,
+  "10": 59,
+  "11": 64,
+  "12": 105
+ },
+ "dengue_prop_fev_mai_pct": 86.2,
+ "dengue_prop_dez_mar_pct": 34.5,
+ "dengue_idade_media": 36.6,
+ "dengue_permanencia_media_dias": 3.77,
+ "municipio": {
+  "internacoes": 10206,
+  "obitos": 173,
+  "raca_pct": {
+   "branca": 41.17,
+   "parda": 37.71,
+   "ignorada": 15.39,
+   "preta": 4.63,
+   "amarela": 1.05,
+   "indígena": 0.04
+  },
+  "nacionalidade_pct": {
+   "brasileira": 98.84,
+   "estrangeira": 1.16
+  },
+  "faixa_pct": {
+   "17 anos ou menos": 31.0,
+   "65 anos ou mais": 17.7,
+   "25-34": 12.1,
+   "35-44": 10.9,
+   "55-64": 10.1,
+   "45-54": 9.7,
+   "18-24": 8.5
+  },
+  "piramide": {
+   "17 anos ou menos": {
+    "homens": 1791,
+    "mulheres": 1372
+   },
+   "18-24": {
+    "homens": 399,
+    "mulheres": 471
+   },
+   "25-34": {
+    "homens": 474,
+    "mulheres": 766
+   },
+   "35-44": {
+    "homens": 443,
+    "mulheres": 671
+   },
+   "45-54": {
+    "homens": 442,
+    "mulheres": 543
+   },
+   "55-64": {
+    "homens": 538,
+    "mulheres": 489
+   },
+   "65 anos ou mais": {
+    "homens": 840,
+    "mulheres": 967
+   }
+  },
+  "por_ano": {
+   "2015": 1984,
+   "2016": 571,
+   "2017": 96,
+   "2018": 78,
+   "2019": 354,
+   "2020": 61,
+   "2021": 107,
+   "2022": 116,
+   "2023": 175,
+   "2024": 6664
+  }
+ },
+ "crs": {
+  "CENTRO": {
+   "internacoes": 206,
+   "obitos": 3,
+   "raca_pct": {
+    "branca": 51.94,
+    "parda": 30.1,
+    "ignorada": 14.08,
+    "preta": 3.4,
+    "indígena": 0.49
+   },
+   "nacionalidade_pct": {
+    "brasileira": 98.54,
+    "estrangeira": 1.46
+   },
+   "faixa_pct": {
+    "17 anos ou menos": 36.4,
+    "25-34": 15.5,
+    "18-24": 11.7,
+    "65 anos ou mais": 10.2,
+    "35-44": 9.7,
+    "45-54": 9.2,
+    "55-64": 7.3
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 44,
+     "mulheres": 31
+    },
+    "18-24": {
+     "homens": 19,
+     "mulheres": 5
+    },
+    "25-34": {
+     "homens": 15,
+     "mulheres": 17
+    },
+    "35-44": {
+     "homens": 7,
+     "mulheres": 13
+    },
+    "45-54": {
+     "homens": 11,
+     "mulheres": 8
+    },
+    "55-64": {
+     "homens": 11,
+     "mulheres": 4
+    },
+    "65 anos ou mais": {
+     "homens": 12,
+     "mulheres": 9
+    }
+   },
+   "por_ano": {
+    "2015": 33,
+    "2016": 12,
+    "2017": 1,
+    "2018": 1,
+    "2019": 10,
+    "2020": 1,
+    "2021": 8,
+    "2022": 1,
+    "2023": 6,
+    "2024": 133
+   }
+  },
+  "LESTE": {
+   "internacoes": 2617,
+   "obitos": 46,
+   "raca_pct": {
+    "parda": 42.91,
+    "branca": 35.15,
+    "ignorada": 17.62,
+    "preta": 3.78,
+    "amarela": 0.53
+   },
+   "nacionalidade_pct": {
+    "brasileira": 99.27,
+    "estrangeira": 0.73
+   },
+   "faixa_pct": {
+    "17 anos ou menos": 28.7,
+    "65 anos ou mais": 18.6,
+    "25-34": 11.4,
+    "35-44": 11.4,
+    "55-64": 11.2,
+    "45-54": 9.7,
+    "18-24": 9.1
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 410,
+     "mulheres": 340
+    },
+    "18-24": {
+     "homens": 101,
+     "mulheres": 136
+    },
+    "25-34": {
+     "homens": 106,
+     "mulheres": 193
+    },
+    "35-44": {
+     "homens": 132,
+     "mulheres": 167
+    },
+    "45-54": {
+     "homens": 93,
+     "mulheres": 160
+    },
+    "55-64": {
+     "homens": 166,
+     "mulheres": 126
+    },
+    "65 anos ou mais": {
+     "homens": 225,
+     "mulheres": 262
+    }
+   },
+   "por_ano": {
+    "2015": 475,
+    "2016": 176,
+    "2017": 25,
+    "2018": 14,
+    "2019": 82,
+    "2020": 17,
+    "2021": 26,
+    "2022": 28,
+    "2023": 41,
+    "2024": 1733
+   }
+  },
+  "NORTE": {
+   "internacoes": 2792,
+   "obitos": 37,
+   "raca_pct": {
+    "branca": 44.13,
+    "parda": 33.42,
+    "ignorada": 17.62,
+    "preta": 4.08,
+    "amarela": 0.72,
+    "indígena": 0.04
+   },
+   "nacionalidade_pct": {
+    "brasileira": 98.07,
+    "estrangeira": 1.93
+   },
+   "faixa_pct": {
+    "17 anos ou menos": 33.6,
+    "65 anos ou mais": 17.4,
+    "25-34": 12.4,
+    "35-44": 10.0,
+    "55-64": 9.4,
+    "45-54": 8.8,
+    "18-24": 8.3
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 521,
+     "mulheres": 416
+    },
+    "18-24": {
+     "homens": 116,
+     "mulheres": 116
+    },
+    "25-34": {
+     "homens": 122,
+     "mulheres": 225
+    },
+    "35-44": {
+     "homens": 116,
+     "mulheres": 164
+    },
+    "45-54": {
+     "homens": 103,
+     "mulheres": 143
+    },
+    "55-64": {
+     "homens": 130,
+     "mulheres": 133
+    },
+    "65 anos ou mais": {
+     "homens": 220,
+     "mulheres": 267
+    }
+   },
+   "por_ano": {
+    "2015": 558,
+    "2016": 84,
+    "2017": 24,
+    "2018": 20,
+    "2019": 110,
+    "2020": 13,
+    "2021": 37,
+    "2022": 27,
+    "2023": 53,
+    "2024": 1866
+   }
+  },
+  "OESTE": {
+   "internacoes": 541,
+   "obitos": 8,
+   "raca_pct": {
+    "branca": 60.63,
+    "parda": 27.73,
+    "preta": 4.44,
+    "ignorada": 4.07,
+    "amarela": 3.14
+   },
+   "nacionalidade_pct": {
+    "brasileira": 99.26,
+    "estrangeira": 0.74
+   },
+   "faixa_pct": {
+    "65 anos ou mais": 25.3,
+    "17 anos ou menos": 23.8,
+    "25-34": 13.1,
+    "35-44": 12.2,
+    "55-64": 8.9,
+    "45-54": 8.5,
+    "18-24": 8.1
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 76,
+     "mulheres": 53
+    },
+    "18-24": {
+     "homens": 18,
+     "mulheres": 26
+    },
+    "25-34": {
+     "homens": 33,
+     "mulheres": 38
+    },
+    "35-44": {
+     "homens": 28,
+     "mulheres": 38
+    },
+    "45-54": {
+     "homens": 20,
+     "mulheres": 26
+    },
+    "55-64": {
+     "homens": 20,
+     "mulheres": 28
+    },
+    "65 anos ou mais": {
+     "homens": 62,
+     "mulheres": 75
+    }
+   },
+   "por_ano": {
+    "2015": 90,
+    "2016": 17,
+    "2017": 4,
+    "2018": 4,
+    "2019": 16,
+    "2020": 3,
+    "2021": 4,
+    "2022": 12,
+    "2023": 14,
+    "2024": 377
+   }
+  },
+  "SUDESTE": {
+   "internacoes": 1856,
+   "obitos": 44,
+   "raca_pct": {
+    "branca": 41.49,
+    "parda": 30.28,
+    "ignorada": 23.6,
+    "preta": 3.07,
+    "amarela": 1.51,
+    "indígena": 0.05
+   },
+   "nacionalidade_pct": {
+    "brasileira": 98.38,
+    "estrangeira": 1.62
+   },
+   "faixa_pct": {
+    "17 anos ou menos": 28.7,
+    "65 anos ou mais": 18.4,
+    "25-34": 12.7,
+    "35-44": 11.3,
+    "45-54": 10.3,
+    "55-64": 10.3,
+    "18-24": 8.2
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 312,
+     "mulheres": 220
+    },
+    "18-24": {
+     "homens": 62,
+     "mulheres": 91
+    },
+    "25-34": {
+     "homens": 98,
+     "mulheres": 137
+    },
+    "35-44": {
+     "homens": 75,
+     "mulheres": 135
+    },
+    "45-54": {
+     "homens": 91,
+     "mulheres": 101
+    },
+    "55-64": {
+     "homens": 89,
+     "mulheres": 103
+    },
+    "65 anos ou mais": {
+     "homens": 163,
+     "mulheres": 179
+    }
+   },
+   "por_ano": {
+    "2015": 393,
+    "2016": 141,
+    "2017": 23,
+    "2018": 19,
+    "2019": 62,
+    "2020": 9,
+    "2021": 13,
+    "2022": 17,
+    "2023": 29,
+    "2024": 1150
+   }
+  },
+  "SUL": {
+   "internacoes": 2019,
+   "obitos": 30,
+   "raca_pct": {
+    "parda": 47.2,
+    "branca": 38.04,
+    "preta": 8.17,
+    "ignorada": 5.2,
+    "amarela": 1.34,
+    "indígena": 0.05
+   },
+   "nacionalidade_pct": {
+    "brasileira": 99.6,
+    "estrangeira": 0.4
+   },
+   "faixa_pct": {
+    "17 anos ou menos": 34.5,
+    "65 anos ou mais": 15.0,
+    "25-34": 11.7,
+    "35-44": 10.7,
+    "45-54": 10.5,
+    "55-64": 9.6,
+    "18-24": 8.0
+   },
+   "piramide": {
+    "17 anos ou menos": {
+     "homens": 401,
+     "mulheres": 296
+    },
+    "18-24": {
+     "homens": 72,
+     "mulheres": 90
+    },
+    "25-34": {
+     "homens": 90,
+     "mulheres": 146
+    },
+    "35-44": {
+     "homens": 77,
+     "mulheres": 140
+    },
+    "45-54": {
+     "homens": 116,
+     "mulheres": 95
+    },
+    "55-64": {
+     "homens": 112,
+     "mulheres": 81
+    },
+    "65 anos ou mais": {
+     "homens": 143,
+     "mulheres": 160
+    }
+   },
+   "por_ano": {
+    "2015": 404,
+    "2016": 129,
+    "2017": 17,
+    "2018": 17,
+    "2019": 70,
+    "2020": 15,
+    "2021": 18,
+    "2022": 27,
+    "2023": 32,
+    "2024": 1290
+   }
+  }
+ },
+ "raca_ignorada_por_crs_pct": {
+  "CENTRO": 14.08,
+  "LESTE": 17.62,
+  "NORTE": 17.62,
+  "OESTE": 4.07,
+  "SUDESTE": 23.6,
+  "SUL": 5.2
+ }
+}

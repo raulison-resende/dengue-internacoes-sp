@@ -1,0 +1,8 @@
+# Dados brutos e intermediários: baixados pelos scripts, não versionados
+dados/
+# Tabela linha a linha de internações: não é publicada
+resultados/internacoes_dengue_com_distrito.csv
+# Notas de trabalho locais
+LEIA-ME.md
+__pycache__/
+*.pyc
